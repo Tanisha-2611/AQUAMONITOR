@@ -21,20 +21,30 @@ class AquaMonitorApp {
       });
     });
 
-    // Mobile sidebar toggle
+    // Mobile sidebar toggle & backdrop
     const menuBtn = document.getElementById('menu-toggle-btn');
     const sidebar = document.getElementById('app-sidebar');
     const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+    const backdrop = document.getElementById('sidebar-backdrop');
 
     if (menuBtn && sidebar) {
       menuBtn.addEventListener('click', () => {
         sidebar.classList.toggle('open');
+        if (backdrop) backdrop.classList.toggle('active', sidebar.classList.contains('open'));
       });
     }
 
     if (closeSidebarBtn && sidebar) {
       closeSidebarBtn.addEventListener('click', () => {
         sidebar.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('active');
+      });
+    }
+
+    if (backdrop && sidebar) {
+      backdrop.addEventListener('click', () => {
+        sidebar.classList.remove('open');
+        backdrop.classList.remove('active');
       });
     }
 
@@ -142,9 +152,11 @@ class AquaMonitorApp {
       targetSection.classList.add('active');
     }
 
-    // Close mobile sidebar if open
+    // Close mobile sidebar and backdrop if open
     const sidebar = document.getElementById('app-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
     if (sidebar) sidebar.classList.remove('open');
+    if (backdrop) backdrop.classList.remove('active');
 
     // Trigger data load on target view
     switch (target) {
