@@ -1,13 +1,15 @@
 /**
  * AquaMonitor Server
- * Main application entry point
+ * Main application entry point & Vercel serverless handler
  */
 
+require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
 const db = require('./db/database');
 const seedDatabase = require('./db/seed');
+const dbAdapter = require('./db/dbAdapter');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -43,26 +45,28 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Initialize database and start server
-async function start() {
-  try {
-    await db.ready();
-    
-    // Check if database has samples, if not seed it automatically
-    const count = db.prepare('SELECT COUNT(*) as c FROM water_samples').get();
-    if (!count || count.c === 0) {
-      console.log('Database empty, automatically seeding initial water quality data...');
-      await seedDatabase();
-    }
+// Standalone Server Startup (local execution)
+if (require.main === module) {
+  (async () => {
+    try {
+      if (!dbAdapter.isUsingSupabase()) {
+        await db.ready();
+        const count = db.prepare('SELECT COUNT(*) as c FROM water_samples').get();
+        if (!count || count.c === 0) {
+          console.log('Database empty, automatically seeding initial water quality data...');
+          await seedDatabase();
+        }
+      }
 
-    app.listen(PORT, () => {
-      console.log(`🌊 AquaMonitor server running at http://localhost:${PORT}`);
-      console.log(`📊 Water Quality Monitoring DBMS Active`);
-    });
-  } catch (err) {
-    console.error('Failed to start AquaMonitor server:', err);
-    process.exit(1);
-  }
+      app.listen(PORT, () => {
+        console.log(`🌊 AquaMonitor server running at http://localhost:${PORT}`);
+        console.log(`📊 Active Engine: ${dbAdapter.getEngineName()}`);
+      });
+    } catch (err) {
+      console.error('Failed to start AquaMonitor server:', err);
+      process.exit(1);
+    }
+  })();
 }
 
-start();
+module.exports = app;
