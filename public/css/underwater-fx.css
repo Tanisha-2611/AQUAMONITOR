@@ -1,0 +1,263 @@
+/**
+ * Underwater Atmospheric Background & Animation Engine
+ * Ambient light rays, rising bubbles, swimming fish, and water depth gradients.
+ */
+
+/* Main Fixed Background Container */
+.underwater-stage {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 10%, #0d3b59 0%, #081e33 40%, #040c17 85%, #02070e 100%);
+}
+
+/* Subtle Underwater Water Haze Overlay */
+.underwater-haze {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 210, 255, 0.05) 0%, rgba(8, 30, 51, 0.2) 50%, rgba(2, 7, 14, 0.8) 100%);
+  mix-blend-mode: screen;
+}
+
+/* Underwater Sunlight Caustic Rays */
+.underwater-rays {
+  position: absolute;
+  top: -20%;
+  left: -20%;
+  width: 140%;
+  height: 90%;
+  background: repeating-linear-gradient(
+    65deg,
+    rgba(56, 189, 248, 0) 0%,
+    rgba(56, 189, 248, 0.035) 4%,
+    rgba(20, 184, 166, 0.06) 8%,
+    rgba(56, 189, 248, 0.02) 12%,
+    rgba(56, 189, 248, 0) 18%
+  );
+  filter: blur(12px);
+  animation: causticDrift 24s ease-in-out infinite alternate;
+  transform-origin: top left;
+  opacity: 0.85;
+}
+
+.underwater-rays-secondary {
+  position: absolute;
+  top: -15%;
+  right: -10%;
+  width: 120%;
+  height: 80%;
+  background: repeating-linear-gradient(
+    -55deg,
+    rgba(0, 210, 255, 0) 0%,
+    rgba(0, 210, 255, 0.03) 5%,
+    rgba(14, 165, 233, 0.05) 9%,
+    rgba(0, 210, 255, 0) 15%
+  );
+  filter: blur(16px);
+  animation: causticDriftReverse 30s ease-in-out infinite alternate;
+  opacity: 0.6;
+}
+
+@keyframes causticDrift {
+  0% { transform: rotate(0deg) scale(1) translateY(0); }
+  50% { transform: rotate(3deg) scale(1.05) translateY(15px); }
+  100% { transform: rotate(-2deg) scale(0.98) translateY(-10px); }
+}
+
+@keyframes causticDriftReverse {
+  0% { transform: rotate(0deg) scale(1.02); }
+  50% { transform: rotate(-3deg) scale(0.96); }
+  100% { transform: rotate(2deg) scale(1.04); }
+}
+
+/* ==========================================================================
+   Rising Bubbles System
+   ========================================================================== */
+.bubbles-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bubble {
+  position: absolute;
+  bottom: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.7) 0%, rgba(56, 189, 248, 0.35) 40%, rgba(6, 182, 212, 0.08) 80%);
+  box-shadow: inset -1px -1px 3px rgba(255, 255, 255, 0.4), 0 0 6px rgba(56, 189, 248, 0.2);
+  animation: riseUp linear infinite;
+}
+
+@keyframes riseUp {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.65;
+  }
+  50% {
+    transform: translateY(-50vh) translateX(16px) scale(1);
+    opacity: 0.75;
+  }
+  80% {
+    transform: translateY(-80vh) translateX(-14px) scale(1.05);
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(10px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Swimming Fish System (Multi-Layer Parallax)
+   ========================================================================== */
+.fish-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.fish {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+  will-change: transform;
+}
+
+/* Deep Background Fish (Silhouettes, Slower, Smaller) */
+.fish-deep {
+  opacity: 0.38;
+  filter: blur(1.5px) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* Mid-Depth Fish (Natural Opacity & Lighting) */
+.fish-mid {
+  opacity: 0.65;
+}
+
+/* Swimming Left to Right */
+.swim-left-to-right {
+  animation: swimLtoR linear infinite;
+}
+
+/* Swimming Right to Left */
+.swim-right-to-left {
+  animation: swimRtoL linear infinite;
+  transform: scaleX(-1);
+}
+
+@keyframes swimLtoR {
+  0% {
+    transform: translateX(-150px) translateY(0);
+  }
+  25% {
+    transform: translateX(30vw) translateY(18px);
+  }
+  50% {
+    transform: translateX(60vw) translateY(-14px);
+  }
+  75% {
+    transform: translateX(85vw) translateY(12px);
+  }
+  100% {
+    transform: translateX(calc(100vw + 160px)) translateY(0);
+  }
+}
+
+@keyframes swimRtoL {
+  0% {
+    transform: scaleX(-1) translateX(-150px) translateY(0);
+  }
+  25% {
+    transform: scaleX(-1) translateX(30vw) translateY(-20px);
+  }
+  50% {
+    transform: scaleX(-1) translateX(60vw) translateY(15px);
+  }
+  75% {
+    transform: scaleX(-1) translateX(85vw) translateY(-10px);
+  }
+  100% {
+    transform: scaleX(-1) translateX(calc(100vw + 160px)) translateY(0);
+  }
+}
+
+/* Tail Oscillation Animation */
+.fish-tail {
+  transform-origin: left center;
+  animation: tailWiggle 1.4s ease-in-out infinite alternate;
+}
+
+.fish-tail-fast {
+  transform-origin: left center;
+  animation: tailWiggle 0.9s ease-in-out infinite alternate;
+}
+
+.fish-fin {
+  transform-origin: 30% 50%;
+  animation: finFlutter 2s ease-in-out infinite alternate;
+}
+
+@keyframes tailWiggle {
+  0% { transform: rotate(-8deg) skewY(-3deg); }
+  100% { transform: rotate(8deg) skewY(3deg); }
+}
+
+@keyframes finFlutter {
+  0% { transform: rotate(-6deg); }
+  100% { transform: rotate(6deg); }
+}
+
+/* Floating Particles (Marine Snow) */
+.marine-snow {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  animation: driftDown linear infinite;
+}
+
+@keyframes driftDown {
+  0% {
+    transform: translateY(-20px) translateX(0);
+    opacity: 0;
+  }
+  20% { opacity: 0.6; }
+  80% { opacity: 0.6; }
+  100% {
+    transform: translateY(105vh) translateX(30px);
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion Accessibility
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .underwater-rays,
+  .underwater-rays-secondary,
+  .bubble,
+  .fish,
+  .fish-tail,
+  .marine-snow {
+    animation: none !important;
+  }
+  .bubble, .marine-snow {
+    display: none;
+  }
+  .fish {
+    opacity: 0.25;
+  }
+}
