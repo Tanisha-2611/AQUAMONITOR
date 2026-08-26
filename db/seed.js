@@ -25,7 +25,7 @@ async function seedDatabase() {
     VALUES (?, ?, ?, ?)
   `);
 
-  insertUser.run('admin', 'admin123', 'admin', 'Dr. Sarah Marine');
+  insertUser.run('admin', 'admin123', 'admin', 'TANISHA');
   insertUser.run('operator', 'operator123', 'operator', 'Alex Waters');
 
   // 3. Insert System Settings

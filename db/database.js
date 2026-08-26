@@ -10,7 +10,7 @@ const os = require('os');
 class MemoryStore {
   constructor() {
     this.users = [
-      { id: 1, username: 'admin', password_hash: 'admin123', role: 'admin', full_name: 'Dr. Sarah Marine', created_at: '2026-08-26 12:00:00' },
+      { id: 1, username: 'admin', password_hash: 'admin123', role: 'admin', full_name: 'TANISHA', created_at: '2026-08-26 12:00:00' },
       { id: 2, username: 'operator', password_hash: 'operator123', role: 'operator', full_name: 'Alex Waters', created_at: '2026-08-26 12:00:00' }
     ];
     this.water_samples = [
