@@ -84,7 +84,7 @@ CREATE POLICY "Allow public access to system_settings" ON public.system_settings
 INSERT INTO public.users (username, password_hash, role, full_name)
 VALUES 
     ('admin', 'admin123', 'admin', 'TANISHA'),
-    ('operator', 'operator123', 'operator', 'Alex Waters')
+    ('operator', 'operator123', 'operator', 'SHAZ')
 ON CONFLICT (username) DO NOTHING;
 
 -- Insert System Settings

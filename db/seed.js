@@ -26,7 +26,7 @@ async function seedDatabase() {
   `);
 
   insertUser.run('admin', 'admin123', 'admin', 'TANISHA');
-  insertUser.run('operator', 'operator123', 'operator', 'Alex Waters');
+  insertUser.run('operator', 'operator123', 'operator', 'SHAZ');
 
   // 3. Insert System Settings
   const insertSetting = db.prepare(`

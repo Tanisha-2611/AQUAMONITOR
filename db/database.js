@@ -11,7 +11,7 @@ class MemoryStore {
   constructor() {
     this.users = [
       { id: 1, username: 'admin', password_hash: 'admin123', role: 'admin', full_name: 'TANISHA', created_at: '2026-08-26 12:00:00' },
-      { id: 2, username: 'operator', password_hash: 'operator123', role: 'operator', full_name: 'Alex Waters', created_at: '2026-08-26 12:00:00' }
+      { id: 2, username: 'operator', password_hash: 'operator123', role: 'operator', full_name: 'SHAZ', created_at: '2026-08-26 12:00:00' }
     ];
     this.water_samples = [
       { id: 1, sample_id: 'WQ-001', location: 'Lake View Reservoir', ph: 7.2, tds: 185, temperature: 24.5, turbidity: 1.2, status: 'GOOD', health_index: 94, sample_date: '2026-08-26', sample_time: '16:45', notes: 'Optimal clarity and dissolved solids.' },
